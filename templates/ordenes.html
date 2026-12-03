@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div style="display: flex; gap: 2rem; align-items: flex-start; flex-wrap: wrap;">
+    <!-- Formulario de Registro de Orden -->
+    <div style="background: white; padding: 1.5rem; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); flex: 1; min-width: 320px;">
+        <h3>Nueva Orden de Reparación</h3>
+        <form action="{{ url_for('ordenes') }}" method="POST" style="display: flex; flex-direction: column; gap: 1rem; margin-top: 1rem;">
+            
+            <div>
+                <label style="display: block; margin-bottom: 0.3rem; font-weight: 500;">Cliente:</label>
+                <select name="cliente_id" required style="width: 100%; padding: 0.5rem; border: 1px solid #ccc; border-radius: 4px;">
+                    <option value="">-- Seleccionar Cliente --</option>
+                    {% for cliente in clientes %}
+                        <option value="{{ cliente.id }}">{{ cliente.nombre }} ({{ cliente.documento }})</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div style="display: flex; gap: 0.5rem;">
+                <div style="flex: 1;">
+                    <label style="display: block; margin-bottom: 0.3rem; font-weight: 500;">Marca:</label>
+                    <input type="text" name="marca" placeholder="Ej: Samsung, Apple" required style="width: 100%; padding: 0.5rem; border: 1px solid #ccc; border-radius: 4px;">
+                </div>
+                <div style="flex: 1;">
+                    <label style="display: block; margin-bottom: 0.3rem; font-weight: 500;">Modelo:</label>
+                    <input type="text" name="modelo" placeholder="Ej: Galaxy S21" required style="width: 100%; padding: 0.5rem; border: 1px solid #ccc; border-radius: 4px;">
+                </div>
+            </div>
+
+            <div>
+                <label style="display: block; margin-bottom: 0.3rem; font-weight: 500;">IMEI / N° Serie (Opcional):</label>
+                <input type="text" name="imei" style="width: 100%; padding: 0.5rem; border: 1px solid #ccc; border-radius: 4px;">
+            </div>
+
+            <div>
+                <label style="display: block; margin-bottom: 0.3rem; font-weight: 500;">Motivo / Falla Reportada:</label>
+                <textarea name="falla_reportada" rows="2" placeholder="Ej: Cambio de pantalla, el teléfono no enciende..." required style="width: 100%; padding: 0.5rem; border: 1px solid #ccc; border-radius: 4px;"></textarea>
+            </div>
+
+            <div>
+                <label style="display: block; margin-bottom: 0.3rem; font-weight: 500;">Valor Servicio / Reparación ($):</label>
+                <input type="number" step="0.01" name="costo" placeholder="0.00" required style="width: 100%; padding: 0.5rem; border: 1px solid #ccc; border-radius: 4px;">
+            </div>
+
+            <button type="submit" style="background-color: #2563eb; color: white; padding: 0.7rem; border: none; border-radius: 4px; cursor: pointer; font-weight: bold;">Registrar Orden</button>
+        </form>
+    </div>
+
+    <!-- Tabla de Órdenes Registradas -->
+    <div style="background: white; padding: 1.5rem; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); flex: 2; min-width: 450px;">
+        <h3>Órdenes Registradas</h3>
+        <table style="width: 100%; border-collapse: collapse; margin-top: 1rem;">
+            <thead>
+                <tr style="border-bottom: 2px solid #e5e7eb; text-align: left;">
+                    <th style="padding: 0.5rem;">N°</th>
+                    <th style="padding: 0.5rem;">Cliente</th>
+                    <th style="padding: 0.5rem;">Equipo</th>
+                    <th style="padding: 0.5rem;">Falla / Motivo</th>
+                    <th style="padding: 0.5rem;">Valor</th>
+                    <th style="padding: 0.5rem;">Estado</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for orden in lista_ordenes %}
+                <tr style="border-bottom: 1px solid #e5e7eb;">
+                    <td style="padding: 0.5rem;">#{{ orden.id }}</td>
+                    <td style="padding: 0.5rem;">{{ orden.cliente_nombre }}</td>
+                    <td style="padding: 0.5rem;">{{ orden.marca }} {{ orden.modelo }}</td>
+                    <td style="padding: 0.5rem;">{{ orden.falla_reportada }}</td>
+                    <td style="padding: 0.5rem; font-weight: bold;">${{ "%.2f"|format(orden.costo or 0) }}</td>
+                    <td style="padding: 0.5rem;">
+                        <span style="padding: 0.2rem 0.5rem; border-radius: 4px; background: #fef08a; color: #854d0e; font-size: 0.85rem; font-weight: bold;">
+                            {{ orden.estado }}
+                        </span>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="6" style="padding: 1rem; text-align: center; color: #6b7280;">No hay órdenes de servicio registradas.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

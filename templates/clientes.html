@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div style="display: flex; gap: 2rem; align-items: flex-start;">
+    <!-- Formulario para agregar cliente -->
+    <div style="background: white; padding: 1.5rem; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); flex: 1;">
+        <h3>Registrar Nuevo Cliente</h3>
+        <form action="{{ url_for('clientes') }}" method="POST" style="display: flex; flex-direction: column; gap: 1rem; margin-top: 1rem;">
+            <div>
+                <label style="display: block; margin-bottom: 0.3rem;">Documento / Cédula:</label>
+                <input type="text" name="documento" required style="width: 100%; padding: 0.5rem; border: 1px solid #ccc; border-radius: 4px;">
+            </div>
+            <div>
+                <label style="display: block; margin-bottom: 0.3rem;">Nombre Completo:</label>
+                <input type="text" name="nombre" required style="width: 100%; padding: 0.5rem; border: 1px solid #ccc; border-radius: 4px;">
+            </div>
+            <div>
+                <label style="display: block; margin-bottom: 0.3rem;">Teléfono:</label>
+                <input type="text" name="telefono" required style="width: 100%; padding: 0.5rem; border: 1px solid #ccc; border-radius: 4px;">
+            </div>
+            <div>
+                <label style="display: block; margin-bottom: 0.3rem;">Correo Electrónico:</label>
+                <input type="email" name="email" style="width: 100%; padding: 0.5rem; border: 1px solid #ccc; border-radius: 4px;">
+            </div>
+            <div>
+                <label style="display: block; margin-bottom: 0.3rem;">Dirección:</label>
+                <input type="text" name="direccion" style="width: 100%; padding: 0.5rem; border: 1px solid #ccc; border-radius: 4px;">
+            </div>
+            <button type="submit" class="btn" style="background-color: #2563eb; color: white; padding: 0.7rem; border: none; border-radius: 4px; cursor: pointer; font-weight: bold;">Guardar Cliente</button>
+        </form>
+    </div>
+
+    <!-- Lista de clientes registrados -->
+    <div style="background: white; padding: 1.5rem; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); flex: 2;">
+        <h3>Clientes Registrados</h3>
+        <table style="width: 100%; border-collapse: collapse; margin-top: 1rem;">
+            <thead>
+                <tr style="border-bottom: 2px solid #e5e7eb; text-align: left;">
+                    <th style="padding: 0.5rem;">Documento</th>
+                    <th style="padding: 0.5rem;">Nombre</th>
+                    <th style="padding: 0.5rem;">Teléfono</th>
+                    <th style="padding: 0.5rem;">Email</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for cliente in clientes %}
+                <tr style="border-bottom: 1px solid #e5e7eb;">
+                    <td style="padding: 0.5rem;">{{ cliente.documento }}</td>
+                    <td style="padding: 0.5rem;">{{ cliente.nombre }}</td>
+                    <td style="padding: 0.5rem;">{{ cliente.telefono }}</td>
+                    <td style="padding: 0.5rem;">{{ cliente.email or '-' }}</td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="4" style="padding: 1rem; text-align: center; color: #6b7280;">No hay clientes registrados aún.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

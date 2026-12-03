@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - Androzip Soluciones{% endblock %}
+
+{% block content %}
+<div class="dashboard-header">
+    <h3>Bienvenido, {{ session.get('nombre') }}</h3>
+    <p>Panel principal de gestión de servicio técnico de celulares.</p>
+</div>
+
+<div class="metrics-grid">
+    <div class="metric-card">
+        <h4>Clientes Registrados</h4>
+        <p class="metric-value">{{ clientes }}</p>
+    </div>
+    <div class="metric-card">
+        <h4>Órdenes Activas</h4>
+        <p class="metric-value">{{ ordenes }}</p>
+    </div>
+</div>
+{% endblock %}

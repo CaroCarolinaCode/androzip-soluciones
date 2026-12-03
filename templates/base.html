@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Androzip Soluciones</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <div style="font-weight: bold; font-size: 1.2rem;">📱 Androzip Soluciones</div>
+        <div>
+            {% if session.get('usuario_id') %}
+                <a href="{{ url_for('dashboard') }}" style="color: white; text-decoration: none; margin-right: 15px;">Inicio</a>
+                <a href="{{ url_for('clientes') }}" style="color: white; text-decoration: none; margin-right: 15px;">Clientes</a>
+                <a href="{{ url_for('ordenes') }}" style="color: white; text-decoration: none; margin-right: 15px;">Órdenes</a>
+                <a href="{{ url_for('logout') }}" class="btn-logout" style="color: white; text-decoration: none;">Cerrar Sesión</a>
+            {% endif %}
+        </div>
+    </nav>
+
+    <div class="main-container">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div style="padding: 10px; margin-bottom: 15px; border-radius: 4px; color: white; background-color: {% if category == 'exito' %}#16a34a{% else %}#dc2626{% endif %};">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+    </div>
+</body>
+</html>

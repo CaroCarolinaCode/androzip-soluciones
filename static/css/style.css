@@ -1,0 +1,172 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #030712;
+    color: #e2e8f0;
+    /* Fondo con teléfonos premium, herramientas y destellos azul neón */
+    background-image: 
+        radial-gradient(circle at 50% 20%, rgba(14, 165, 233, 0.15) 0%, transparent 60%),
+        linear-gradient(180deg, rgba(3, 7, 18, 0.88) 0%, rgba(10, 15, 30, 0.94) 100%),
+        url('https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=1920&q=80');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    min-height: 100vh;
+}
+
+/* Barra de navegación estilo Cyberpunk / Tech */
+.navbar {
+    background: rgba(10, 16, 31, 0.95);
+    border-bottom: 2px solid #00d2ff;
+    color: #ffffff;
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 20px rgba(0, 210, 255, 0.25);
+    backdrop-filter: blur(10px);
+}
+
+.navbar h1, .navbar a {
+    color: #ffffff;
+    text-decoration: none;
+    margin-left: 1rem;
+    font-weight: 600;
+    text-shadow: 0 0 10px rgba(0, 210, 255, 0.5);
+}
+
+.btn-logout {
+    background: linear-gradient(135deg, #ef4444, #991b1b);
+    padding: 0.5rem 1rem;
+    border-radius: 6px;
+    box-shadow: 0 0 10px rgba(239, 68, 68, 0.4);
+}
+
+/* Contenedor Principal */
+.main-container {
+    max-width: 1100px;
+    margin: 2.5rem auto;
+    padding: 0 1rem;
+}
+
+/* Tarjeta de Login y Formularios con toque Neón */
+.login-card, div[style*="background: white"] {
+    background: rgba(15, 23, 42, 0.92) !important;
+    border: 1px solid rgba(0, 210, 255, 0.3) !important;
+    border-radius: 12px !important;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.8), 0 0 15px rgba(0, 210, 255, 0.15) !important;
+    color: #f1f5f9 !important;
+    backdrop-filter: blur(8px);
+}
+
+.form-group {
+    margin-bottom: 1.2rem;
+}
+
+.form-group label, label {
+    display: block;
+    margin-bottom: 0.4rem;
+    font-size: 0.9rem;
+    color: #38bdf8 !important;
+    font-weight: 600;
+}
+
+.form-group input, input, select, textarea {
+    width: 100%;
+    padding: 0.65rem;
+    background-color: #0f172a !important;
+    border: 1px solid #1e293b !important;
+    border-radius: 6px !important;
+    color: #ffffff !important;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+.form-group input:focus, input:focus, select:focus, textarea:focus {
+    border-color: #00d2ff !important;
+    box-shadow: 0 0 10px rgba(0, 210, 255, 0.5) !important;
+}
+
+/* Botones con degradado azul neón */
+.btn-primary, button[type="submit"] {
+    width: 100%;
+    background: linear-gradient(135deg, #0072ff, #00d2ff) !important;
+    color: white !important;
+    border: none !important;
+    padding: 0.75rem !important;
+    border-radius: 6px !important;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    box-shadow: 0 0 15px rgba(0, 210, 255, 0.4) !important;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.btn-primary:hover, button[type="submit"]:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 25px rgba(0, 210, 255, 0.7) !important;
+}
+
+/* Alertas de Notificación */
+.alert {
+    padding: 1rem;
+    border-radius: 6px;
+    margin-bottom: 1.5rem;
+    font-weight: 500;
+}
+
+.alert-error {
+    background-color: rgba(127, 29, 29, 0.8);
+    color: #fca5a5;
+    border: 1px solid #ef4444;
+}
+
+.alert-exito {
+    background-color: rgba(20, 83, 45, 0.8);
+    color: #86efac;
+    border: 1px solid #22c55e;
+}
+
+/* Tarjetas Métricas en Dashboard */
+.metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+}
+
+.metric-card {
+    background: rgba(15, 23, 42, 0.95);
+    padding: 1.5rem;
+    border-radius: 10px;
+    border-left: 5px solid #00d2ff;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5), 0 0 10px rgba(0, 210, 255, 0.2);
+}
+
+.metric-value {
+    font-size: 2.2rem;
+    font-weight: bold;
+    color: #38bdf8;
+    margin-top: 0.5rem;
+    text-shadow: 0 0 10px rgba(56, 189, 248, 0.4);
+}
+
+/* Tablas con fondo oscuro y encabezados neón */
+table {
+    color: #e2e8f0 !important;
+}
+
+th {
+    color: #38bdf8 !important;
+    border-bottom: 2px solid #00d2ff !important;
+}
+
+td {
+    border-bottom: 1px solid #1e293b !important;
+}
